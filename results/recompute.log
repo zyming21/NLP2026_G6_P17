@@ -1,0 +1,5 @@
+① 直接回答: 44/200 (22.0%)
+② 两阶段 CoT: 185/200 (92.5%)
+③ 单阶段 CoT: 175/200 (87.5%)
+direct -> two_stage: 143 improved, 2 regressed, p=4.74693e-40
+single_stage -> two_stage: 10 improved, 0 regressed, p=0.00195312

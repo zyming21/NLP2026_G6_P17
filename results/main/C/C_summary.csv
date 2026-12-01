@@ -1,0 +1,4 @@
+﻿condition,n,correct,accuracy_pct,parse_failed,used_fallback,truncated,call_failed,avg_latency_sec,avg_tokens,total_tokens
+①直接回答,50,8,16.0,0,0,0,0,0.6021,138.98,6949
+②两阶段CoT,50,47,94.0,0,0,0,0,8.5112,787.88,39394
+③单阶段CoT,50,46,92.0,0,50,0,0,7.8059,381.82,19091

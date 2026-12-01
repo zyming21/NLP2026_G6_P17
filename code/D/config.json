@@ -1,0 +1,63 @@
+{
+  "project": "两阶段 Zero-shot-CoT 的数学推理效果验证：与直接回答及单阶段 CoT 的比较",
+  "reproduction_type": "方法迁移验证",
+  "student": {
+    "id": "1120232264",
+    "role": "成员D",
+    "slice": "D",
+    "slice_label": "第4片"
+  },
+  "model": {
+    "name": "Qwen2.5-7B-Instruct",
+    "weight": "Qwen2.5-7B-Instruct-Q4_K_M.gguf（bartowski 量化）",
+    "backend": "llama.cpp llama-server（OpenAI 兼容接口），-ngl 99，ctx 2048",
+    "decoding": "贪心：temperature=0，top_p=1，seed=42",
+    "note": "四人必须使用同一权重版本与同一解码参数，否则结果不可合并",
+    "weight_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "weight_bytes": 4683074240
+  },
+  "dataset": {
+    "name": "GSM8K (openai/grade-school-math)",
+    "split": "test",
+    "n_available": 1319,
+    "n_sample": 200,
+    "seed": 42,
+    "n_slices": 4,
+    "slice_size": 50,
+    "sampling": "random.Random(42).sample(range(1319),200) 后 shuffle，再按顺序连续切成 4 段各 50 题"
+  },
+  "generation": {
+    "frozen": true,
+    "frozen_note": "试跑四档预算（128/256/384/512）后冻结为 512；128 下阶段一 100% 截断",
+    "stage1_max_tokens": 512,
+    "answer_max_tokens": 32,
+    "direct_max_tokens": 32,
+    "request_timeout_s": 300,
+    "max_retries": 3,
+    "ctx_size": 2048,
+    "note": "payload 实际发送：max_tokens / temperature=0.0 / top_p=1.0 / seed=42 / n=1 / stream=false；未显式传 repeat_penalty 与 stop（用 llama.cpp 默认）"
+  },
+  "prompt_variants": {
+    "default": "adapted",
+    "literal": "三段文本原样照抄论文，不加 system 提示（最忠实）",
+    "adapted": "三段文本不变，仅在 system 里加一句：If the answer is a number, output only that number, with no explanation."
+  },
+  "evaluation": {
+    "extract_priority": [
+      "#### <num>",
+      "(final) answer is/: <num>",
+      "答案是/结果为 <num>",
+      "the answer is <num>"
+    ],
+    "fallback": "取输出中最后一个数值（标记 used_fallback=true）",
+    "normalize": "去掉千分位逗号与货币符号；分数 a/b 折算为浮点；比较容差 1e-4",
+    "parse_fail": "输出为空、或取不到任何数值，记 parse_fail=true，计入分母不算正确",
+    "rules_version": "v1.1",
+    "rules_version_note": "v1.1 增加 \\frac{a}{b} 折算与 suspicious 标记；本片 50 题重评后判分无变化"
+  },
+  "server": {
+    "base_url": "http://127.0.0.1:8080/v1",
+    "api_key": "",
+    "model_arg": "qwen2.5-7b-instruct"
+  }
+}

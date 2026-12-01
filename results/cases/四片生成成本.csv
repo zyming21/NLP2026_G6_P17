@@ -1,0 +1,13 @@
+﻿分片,条件,token 口径,题数,合计 token,平均 token,平均耗时(秒)
+A,① 直接回答,completion_tokens,50,168,3.36,0.0997
+A,② 两阶段 CoT,completion_tokens,50,13827,276.54,4.7296
+A,③ 单阶段 CoT,completion_tokens,50,13655,273.10,4.5294
+B,① 直接回答,completion_tokens,50,251,5.02,1.2868
+B,② 两阶段 CoT,completion_tokens,50,12018,240.36,53.2635
+B,③ 单阶段 CoT,completion_tokens,50,11735,234.70,51.4368
+C,① 直接回答,prompt_plus_completion_tokens,50,6949,138.98,0.6021
+C,② 两阶段 CoT,prompt_plus_completion_tokens,50,39394,787.88,8.5112
+C,③ 单阶段 CoT,prompt_plus_completion_tokens,50,19091,381.82,7.8059
+D,① 直接回答,completion_tokens,50,164,3.28,0.1214
+D,② 两阶段 CoT,completion_tokens,50,13540,270.80,4.8232
+D,③ 单阶段 CoT,completion_tokens,50,13363,267.26,4.6098

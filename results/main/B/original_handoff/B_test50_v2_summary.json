@@ -1,0 +1,147 @@
+{
+  "tag": "B_test50_v2",
+  "source_file": "results/B_test50_v2_per_item.jsonl",
+  "n_items": 50,
+  "sample_id_min": 14,
+  "sample_id_max": 1181,
+  "sample_ids_unique": 50,
+  "config_fingerprint": "9780eece2c5231ae",
+  "conditions": [
+    "direct",
+    "two_stage_A",
+    "single_stage_A"
+  ],
+  "metrics": [
+    {
+      "condition": "direct",
+      "label": "①直接回答",
+      "n": 50,
+      "correct": 13,
+      "accuracy": 0.26,
+      "parse_failed": 0,
+      "parse_failure_rate": 0.0,
+      "fallback_used": 50,
+      "fallback_rate": 1.0,
+      "truncated": 0,
+      "call_failed": 0,
+      "total_model_calls": 50,
+      "total_ms": 64340.2,
+      "avg_ms_per_item": 1286.8,
+      "input_tokens": 4983,
+      "output_tokens": 251,
+      "tokens_total": 5234,
+      "gen_tokens_per_sec": 3.9
+    },
+    {
+      "condition": "two_stage_A",
+      "label": "②两阶段CoT(A)",
+      "n": 50,
+      "correct": 48,
+      "accuracy": 0.96,
+      "parse_failed": 0,
+      "parse_failure_rate": 0.0,
+      "fallback_used": 50,
+      "fallback_rate": 1.0,
+      "truncated": 0,
+      "call_failed": 0,
+      "total_model_calls": 100,
+      "total_ms": 2663174.9,
+      "avg_ms_per_item": 53263.5,
+      "input_tokens": 22051,
+      "output_tokens": 12018,
+      "tokens_total": 34069,
+      "gen_tokens_per_sec": 4.51
+    },
+    {
+      "condition": "single_stage_A",
+      "label": "③单阶段CoT消融",
+      "n": 50,
+      "correct": 46,
+      "accuracy": 0.92,
+      "parse_failed": 0,
+      "parse_failure_rate": 0.0,
+      "fallback_used": 50,
+      "fallback_rate": 1.0,
+      "truncated": 0,
+      "call_failed": 0,
+      "total_model_calls": 0,
+      "total_ms": 7.8,
+      "avg_ms_per_item": 0.2,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "tokens_total": 0,
+      "gen_tokens_per_sec": 0.0
+    }
+  ],
+  "pairwise": [
+    {
+      "pair": "direct vs two_stage_A",
+      "both_correct": 13,
+      "only_direct": 0,
+      "only_two_stage_A": 35,
+      "both_wrong": 2,
+      "net_gain_of_second": 35
+    },
+    {
+      "pair": "two_stage_A vs single_stage_A",
+      "both_correct": 46,
+      "only_two_stage_A": 2,
+      "only_single_stage_A": 0,
+      "both_wrong": 2,
+      "net_gain_of_second": -2
+    },
+    {
+      "pair": "direct vs single_stage_A",
+      "both_correct": 13,
+      "only_direct": 0,
+      "only_single_stage_A": 33,
+      "both_wrong": 4,
+      "net_gain_of_second": 33
+    }
+  ],
+  "difficulty_buckets": [
+    {
+      "bucket": "easy(<=2步)",
+      "n": 22,
+      "direct": 0.3182,
+      "two_stage_A": 1.0,
+      "single_stage_A": 0.9545
+    },
+    {
+      "bucket": "hard(>=4步)",
+      "n": 14,
+      "direct": 0.0714,
+      "two_stage_A": 1.0,
+      "single_stage_A": 0.9286
+    },
+    {
+      "bucket": "medium(3步)",
+      "n": 14,
+      "direct": 0.3571,
+      "two_stage_A": 0.8571,
+      "single_stage_A": 0.8571
+    }
+  ],
+  "cases": [
+    {
+      "title": "直接回答错、两阶段CoT对",
+      "sample_id": 14,
+      "category": "直接回答缺少推理 / 两阶段有效"
+    },
+    {
+      "title": "单阶段错、两阶段对",
+      "sample_id": 595,
+      "category": "第二次模型调用 / 答案提取"
+    },
+    {
+      "title": "全条件均错（能力边界）",
+      "sample_id": 427,
+      "category": "题意理解 / 计算边界"
+    }
+  ],
+  "charts": [
+    "D:\\load\\nlp-work\\results\\B_test50_v2_accuracy.png",
+    "D:\\load\\nlp-work\\results\\B_test50_v2_parsing.png"
+  ],
+  "total_wall_ms": 2727556.9
+}

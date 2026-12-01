@@ -1,0 +1,51 @@
+{
+  "题数": 50,
+  "sample_id_唯一数": 50,
+  "item_id_唯一数": 50,
+  "每行条件数": [
+    3
+  ],
+  "条件×题数": {
+    "direct": 50,
+    "two_stage": 50,
+    "single_stage": 50
+  },
+  "正确数": {
+    "direct": 10,
+    "two_stage": 44,
+    "single_stage": 41
+  },
+  "准确率": {
+    "direct": 0.2,
+    "two_stage": 0.88,
+    "single_stage": 0.82
+  },
+  "配对_direct_vs_two": {
+    "two_only": 35,
+    "direct_only": 1,
+    "p": 1.08e-09
+  },
+  "配对_single_vs_two": {
+    "two_only": 3,
+    "single_only": 0,
+    "p": 0.25
+  },
+  "解析失败": {
+    "direct": 0,
+    "two_stage": 0,
+    "single_stage": 0
+  },
+  "截断": {
+    "direct": 0,
+    "two_stage": 0,
+    "single_stage": 0
+  },
+  "单阶段兜底提取": 50,
+  "阶段一是否三组共用": true,
+  "实际模型调用次数": 150,
+  "config_hash": "8bf9fde9053a2ee8",
+  "rules_version": "v1.1",
+  "模型": "Qwen2.5-7B-Instruct",
+  "权重_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+  "通过": true
+}

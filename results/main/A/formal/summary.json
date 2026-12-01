@@ -1,0 +1,96 @@
+{
+  "scoring_version": "declared-bare-last-v1",
+  "total_records": 150,
+  "conditions": {
+    "direct": {
+      "n": 50,
+      "correct": 13,
+      "accuracy": 0.26,
+      "accuracy_95_ci": [
+        0.15871527493552393,
+        0.39553157264848837
+      ],
+      "parse_fail": 0,
+      "truncated": 0,
+      "fallback": 0,
+      "suspicious": 0,
+      "call_failed": 0,
+      "completion_tokens_total": 168.0,
+      "completion_tokens_observed_rows": 50,
+      "mean_completion_tokens": 3.36,
+      "latency_s_total": 4.986067600000069,
+      "latency_observed_rows": 50,
+      "mean_latency_s": 0.09972135200000139
+    },
+    "two_stage": {
+      "n": 50,
+      "correct": 46,
+      "accuracy": 0.92,
+      "accuracy_95_ci": [
+        0.8116175308165717,
+        0.968450485911407
+      ],
+      "parse_fail": 0,
+      "truncated": 0,
+      "fallback": 0,
+      "suspicious": 0,
+      "call_failed": 0,
+      "completion_tokens_total": 13827.0,
+      "completion_tokens_observed_rows": 50,
+      "mean_completion_tokens": 276.54,
+      "latency_s_total": 236.47936830000094,
+      "latency_observed_rows": 50,
+      "mean_latency_s": 4.729587366000019
+    },
+    "single_stage": {
+      "n": 50,
+      "correct": 42,
+      "accuracy": 0.84,
+      "accuracy_95_ci": [
+        0.7148578393696501,
+        0.916625793219666
+      ],
+      "parse_fail": 0,
+      "truncated": 0,
+      "fallback": 50,
+      "suspicious": 50,
+      "call_failed": 0,
+      "completion_tokens_total": 13655.0,
+      "completion_tokens_observed_rows": 50,
+      "mean_completion_tokens": 273.1,
+      "latency_s_total": 226.468148200001,
+      "latency_observed_rows": 50,
+      "mean_latency_s": 4.52936296400002
+    }
+  },
+  "expected_samples": 50,
+  "completed_samples": 50,
+  "complete": true,
+  "all_calls_succeeded": true,
+  "physical_cost": {
+    "attempted_calls": 150,
+    "successful_calls": 150,
+    "failed_attempts": 0,
+    "completion_tokens": 13995,
+    "prompt_tokens": 28885,
+    "usage_unknown_successful_calls": 0,
+    "latency_s_all_attempts": 241.465435900001,
+    "latency_unknown_attempts": 0,
+    "interrupted_or_unfinished_attempts": 0,
+    "note": "Unique physical calls; shared stage1 counted once. Token totals cover known successful responses; failed/in-flight calls may have unknown token usage. Condition costs include full pipelines."
+  },
+  "paired_comparisons": {
+    "direct_vs_two_stage": {
+      "both_correct": 12,
+      "left_only_correct": 1,
+      "right_only_correct": 34,
+      "both_wrong": 3
+    },
+    "single_stage_vs_two_stage": {
+      "both_correct": 42,
+      "left_only_correct": 0,
+      "right_only_correct": 4,
+      "both_wrong": 4
+    }
+  }
+}

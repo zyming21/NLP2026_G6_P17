@@ -1,0 +1,172 @@
+{
+  "created_at": "2026-11-13T12:24:02.684931+00:00",
+  "frozen": {
+    "schema_version": 1,
+    "mode": "formal",
+    "member": "A",
+    "dataset_sha256": "036060d1d97f05e29033118911ad2c646f54dcba9a10a0701d46ef71ef60cfa2",
+    "sample_keys": [
+      "GSM8K-T30",
+      "GSM8K-T754",
+      "GSM8K-T429",
+      "GSM8K-T1010",
+      "GSM8K-T1284",
+      "GSM8K-T953",
+      "GSM8K-T751",
+      "GSM8K-T954",
+      "GSM8K-T705",
+      "GSM8K-T993",
+      "GSM8K-T1029",
+      "GSM8K-T917",
+      "GSM8K-T20",
+      "GSM8K-T1057",
+      "GSM8K-T138",
+      "GSM8K-T127",
+      "GSM8K-T60",
+      "GSM8K-T387",
+      "GSM8K-T1163",
+      "GSM8K-T632",
+      "GSM8K-T457",
+      "GSM8K-T48",
+      "GSM8K-T618",
+      "GSM8K-T892",
+      "GSM8K-T368",
+      "GSM8K-T615",
+      "GSM8K-T1165",
+      "GSM8K-T184",
+      "GSM8K-T1139",
+      "GSM8K-T1220",
+      "GSM8K-T1059",
+      "GSM8K-T130",
+      "GSM8K-T671",
+      "GSM8K-T1269",
+      "GSM8K-T936",
+      "GSM8K-T831",
+      "GSM8K-T582",
+      "GSM8K-T777",
+      "GSM8K-T1276",
+      "GSM8K-T230",
+      "GSM8K-T790",
+      "GSM8K-T556",
+      "GSM8K-T237",
+      "GSM8K-T180",
+      "GSM8K-T1272",
+      "GSM8K-T631",
+      "GSM8K-T967",
+      "GSM8K-T23",
+      "GSM8K-T455",
+      "GSM8K-T913"
+    ],
+    "model_file": "Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "llama_build": 12242,
+    "server": {
+      "gpu_layers": 99,
+      "context": 2048,
+      "parallel": 1,
+      "jinja": true
+    },
+    "generation": {
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42,
+      "n": 1,
+      "reasoning_tokens": 512,
+      "answer_tokens": 32
+    },
+    "prompt_examples": {
+      "direct": [
+        {
+          "role": "system",
+          "content": "If the answer is a number, output only that number, with no explanation."
+        },
+        {
+          "role": "user",
+          "content": "Q: {question}\nA: The answer is"
+        }
+      ],
+      "reasoning": [
+        {
+          "role": "user",
+          "content": "Q: {question}\nA: Let's think step by step."
+        }
+      ]
+    },
+    "stage2_template": [
+      {
+        "role": "system",
+        "content": "If the answer is a number, output only that number, with no explanation."
+      },
+      {
+        "role": "user",
+        "content": "Q: {question}\nA: Let's think step by step.\n{shared_stage1_output}\nThe answer is"
+      }
+    ],
+    "scoring_version": "declared-bare-last-v1",
+    "scoring_sha256": "2d126cfc2b25582e914685ff6edb3e594901651099e3e216253f27bc4ccbd4a6"
+  },
+  "config_sha256": "6593198ce2137a8636137776018edeffd492bc36e238e03d0d74623370754317",
+  "server_signature": {
+    "build_info": "b12242-3b4d6ab3f",
+    "chat_template": "{%- if tools %}\n    {{- '<|im_start|>system\\n' }}\n    {%- if messages[0]['role'] == 'system' %}\n        {{- messages[0]['content'] }}\n    {%- else %}\n        {{- 'You are Qwen, created by Alibaba Cloud. You are a helpful assistant.' }}\n    {%- endif %}\n    {{- \"\\n\\n# Tools\\n\\nYou may call one or more functions to assist with the user query.\\n\\nYou are provided with function signatures within <tools></tools> XML tags:\\n<tools>\" }}\n    {%- for tool in tools %}\n        {{- \"\\n\" }}\n        {{- tool | tojson }}\n    {%- endfor %}\n    {{- \"\\n</tools>\\n\\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\\n<tool_call>\\n{\\\"name\\\": <function-name>, \\\"arguments\\\": <args-json-object>}\\n</tool_call><|im_end|>\\n\" }}\n{%- else %}\n    {%- if messages[0]['role'] == 'system' %}\n        {{- '<|im_start|>system\\n' + messages[0]['content'] + '<|im_end|>\\n' }}\n    {%- else %}\n        {{- '<|im_start|>system\\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\\n' }}\n    {%- endif %}\n{%- endif %}\n{%- for message in messages %}\n    {%- if (message.role == \"user\") or (message.role == \"system\" and not loop.first) or (message.role == \"assistant\" and not message.tool_calls) %}\n        {{- '<|im_start|>' + message.role + '\\n' + message.content + '<|im_end|>' + '\\n' }}\n    {%- elif message.role == \"assistant\" %}\n        {{- '<|im_start|>' + message.role }}\n        {%- if message.content %}\n            {{- '\\n' + message.content }}\n        {%- endif %}\n        {%- for tool_call in message.tool_calls %}\n            {%- if tool_call.function is defined %}\n                {%- set tool_call = tool_call.function %}\n            {%- endif %}\n            {{- '\\n<tool_call>\\n{\"name\": \"' }}\n            {{- tool_call.name }}\n            {{- '\", \"arguments\": ' }}\n            {{- tool_call.arguments | tojson }}\n            {{- '}\\n</tool_call>' }}\n        {%- endfor %}\n        {{- '<|im_end|>\\n' }}\n    {%- elif message.role == \"tool\" %}\n        {%- if (loop.index0 == 0) or (messages[loop.index0 - 1].role != \"tool\") %}\n            {{- '<|im_start|>user' }}\n        {%- endif %}\n        {{- '\\n<tool_response>\\n' }}\n        {{- message.content }}\n        {{- '\\n</tool_response>' }}\n        {%- if loop.last or (messages[loop.index0 + 1].role != \"tool\") %}\n            {{- '<|im_end|>\\n' }}\n        {%- endif %}\n    {%- endif %}\n{%- endfor %}\n{%- if add_generation_prompt %}\n    {{- '<|im_start|>assistant\\n' }}\n{%- endif %}",
+    "generation_defaults": {
+      "n_ctx": 2048,
+      "params": {
+        "seed": 42,
+        "temperature": 0.0,
+        "dynatemp_range": 0.0,
+        "dynatemp_exponent": 1.0,
+        "top_k": 40,
+        "top_p": 1.0,
+        "min_p": 0.05000000074505806,
+        "top_n_sigma": -1.0,
+        "xtc_probability": 0.0,
+        "xtc_threshold": 0.10000000149011612,
+        "typical_p": 1.0,
+        "repeat_last_n": 64,
+        "repeat_penalty": 1.0,
+        "presence_penalty": 0.0,
+        "frequency_penalty": 0.0,
+        "dry_multiplier": 0.0,
+        "dry_base": 1.75,
+        "dry_allowed_length": 2,
+        "dry_penalty_last_n": 64,
+        "mirostat": 0,
+        "mirostat_tau": 5.0,
+        "mirostat_eta": 0.10000000149011612,
+        "adaptive_target": -1.0,
+        "adaptive_decay": 0.8999999761581421,
+        "max_tokens": -1,
+        "n_predict": -1,
+        "n_keep": 0,
+        "n_discard": 0,
+        "ignore_eos": false,
+        "stream": false,
+        "n_probs": 0,
+        "min_keep": 0,
+        "chat_format": "Content-only",
+        "reasoning_format": "none",
+        "reasoning_in_content": false,
+        "generation_prompt": "",
+        "samplers": [
+          "penalties",
+          "dry",
+          "top_n_sigma",
+          "top_k",
+          "typ_p",
+          "top_p",
+          "min_p",
+          "xtc",
+          "temperature"
+        ],
+        "speculative.types": "none",
+        "timings_per_token": false,
+        "post_sampling_probs": false,
+        "backend_sampling": false,
+        "lora": []
+      }
+    },
+    "total_slots": 1,
+    "model_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423"
+  }
+}

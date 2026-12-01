@@ -1,0 +1,193 @@
+{
+  "n_items": 200,
+  "n_unique_ids": 200,
+  "duplicates": [],
+  "missing_ids": [],
+  "cost_note": "成本按分片报告。A/B/D 为生成 token，C 为 API 输入加输出 token。计时分别来自各实现的原始记录。单阶段包括复用的阶段一，不代表额外 API 调用。全组不汇总平均 token 或延迟。",
+  "fallback_note": "按各片原记录的标记统计，提取规则的兜底定义有差异。",
+  "by_shard": {
+    "A": {
+      "direct": 13,
+      "two_stage": 46,
+      "single_stage": 42
+    },
+    "B": {
+      "direct": 13,
+      "two_stage": 48,
+      "single_stage": 46
+    },
+    "C": {
+      "direct": 8,
+      "two_stage": 47,
+      "single_stage": 46
+    },
+    "D": {
+      "direct": 10,
+      "two_stage": 44,
+      "single_stage": 41
+    }
+  },
+  "cost_by_shard": {
+    "A": {
+      "direct": {
+        "token_basis": "completion_tokens",
+        "tokens": 168,
+        "tokens_n": 50,
+        "latency": 4.9860676,
+        "latency_n": 50,
+        "fallback": 0
+      },
+      "two_stage": {
+        "token_basis": "completion_tokens",
+        "tokens": 13827,
+        "tokens_n": 50,
+        "latency": 236.4793683,
+        "latency_n": 50,
+        "fallback": 0
+      },
+      "single_stage": {
+        "token_basis": "completion_tokens",
+        "tokens": 13655,
+        "tokens_n": 50,
+        "latency": 226.4681482,
+        "latency_n": 50,
+        "fallback": 50
+      }
+    },
+    "B": {
+      "direct": {
+        "token_basis": "completion_tokens",
+        "tokens": 251,
+        "tokens_n": 50,
+        "latency": 64.34016,
+        "latency_n": 50,
+        "fallback": 50
+      },
+      "two_stage": {
+        "token_basis": "completion_tokens",
+        "tokens": 12018,
+        "tokens_n": 50,
+        "latency": 2663.17489,
+        "latency_n": 50,
+        "fallback": 50
+      },
+      "single_stage": {
+        "token_basis": "completion_tokens",
+        "tokens": 11735,
+        "tokens_n": 50,
+        "latency": 2571.83789,
+        "latency_n": 50,
+        "fallback": 50
+      }
+    },
+    "C": {
+      "direct": {
+        "token_basis": "prompt_plus_completion_tokens",
+        "tokens": 6949,
+        "tokens_n": 50,
+        "latency": 30.1047,
+        "latency_n": 50,
+        "fallback": 0
+      },
+      "two_stage": {
+        "token_basis": "prompt_plus_completion_tokens",
+        "tokens": 39394,
+        "tokens_n": 50,
+        "latency": 425.5609,
+        "latency_n": 50,
+        "fallback": 0
+      },
+      "single_stage": {
+        "token_basis": "prompt_plus_completion_tokens",
+        "tokens": 19091,
+        "tokens_n": 50,
+        "latency": 390.2932,
+        "latency_n": 50,
+        "fallback": 50
+      }
+    },
+    "D": {
+      "direct": {
+        "token_basis": "completion_tokens",
+        "tokens": 164,
+        "tokens_n": 50,
+        "latency": 6.069,
+        "latency_n": 50,
+        "fallback": 0
+      },
+      "two_stage": {
+        "token_basis": "completion_tokens",
+        "tokens": 13540,
+        "tokens_n": 50,
+        "latency": 241.158,
+        "latency_n": 50,
+        "fallback": 0
+      },
+      "single_stage": {
+        "token_basis": "completion_tokens",
+        "tokens": 13363,
+        "tokens_n": 50,
+        "latency": 230.488,
+        "latency_n": 50,
+        "fallback": 50
+      }
+    }
+  },
+  "direct": {
+    "correct": 44,
+    "n": 200,
+    "acc": 0.22,
+    "ci95": [
+      0.16816538358833258,
+      0.28238799918293667
+    ],
+    "parse_fail": 0,
+    "truncated": 0,
+    "fallback": 50
+  },
+  "two_stage": {
+    "correct": 185,
+    "n": 200,
+    "acc": 0.925,
+    "ci95": [
+      0.8799563897637055,
+      0.954025082815618
+    ],
+    "parse_fail": 0,
+    "truncated": 0,
+    "fallback": 50
+  },
+  "single_stage": {
+    "correct": 175,
+    "n": 200,
+    "acc": 0.875,
+    "ci95": [
+      0.8219857499741765,
+      0.9138802552428735
+    ],
+    "parse_fail": 0,
+    "truncated": 0,
+    "fallback": 200
+  },
+  "paired_direct_vs_two_stage": {
+    "both_correct": 42,
+    "first_only": 2,
+    "second_only": 143,
+    "both_wrong": 13,
+    "p": 4.746926573869604e-40
+  },
+  "paired_single_stage_vs_two_stage": {
+    "both_correct": 175,
+    "first_only": 0,
+    "second_only": 10,
+    "both_wrong": 15,
+    "p": 0.001953125
+  },
+  "paired_direct_vs_single_stage": {
+    "both_correct": 39,
+    "first_only": 5,
+    "second_only": 136,
+    "both_wrong": 20,
+    "p": 3.218114236143491e-34
+  }
+}
